@@ -6,7 +6,13 @@ It fixes encodings, timestamps, line lengths and leftover markup in one pass, an
 ## Installation
 
 ```bash
-pip install srtar
+pip install git+https://github.com/sv1ffff/srtar
+```
+
+Or keep it in its own environment:
+
+```bash
+pipx install git+https://github.com/sv1ffff/srtar
 ```
 
 From source:
