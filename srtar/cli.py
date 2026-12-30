@@ -106,8 +106,11 @@ def fix(
         raise click.ClickException(str(error))
 
     destination = path if in_place else (output or _default_output(path))
-    with open(destination, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(fixed_text)
+    try:
+        with open(destination, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(fixed_text)
+    except OSError as error:
+        raise click.ClickException("cannot write %s: %s" % (destination, error.strerror))
 
     click.echo("%s -> %s" % (path, destination))
     click.echo("encoding: %s -> utf-8" % decoded.encoding)

@@ -78,3 +78,11 @@ def test_fix_refuses_empty_file(tmp_path):
     result = CliRunner().invoke(cli, ["fix", source])
     assert result.exit_code == 1
     assert "is empty" in result.output
+
+
+def test_fix_reports_a_write_failure(tmp_path):
+    source = write(tmp_path, "movie.srt", CLEAN)
+    target = str(tmp_path / "missing" / "out.srt")
+    result = CliRunner().invoke(cli, ["fix", source, "--output", target])
+    assert result.exit_code == 1
+    assert "cannot write" in result.output
