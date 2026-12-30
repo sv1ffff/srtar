@@ -336,6 +336,13 @@ def fix_cues(cues: List[Cue], options: FixOptions) -> Tuple[List[Cue], FixStats]
                 previous.end_ms = start
             else:
                 previous.end_ms = previous.start_ms + MIN_CUE_MS
+            # Shortening the earlier cue is the gentler repair, but it cannot
+            # always make room: when the earlier cue starts at the same moment
+            # it keeps its minimum length, and this cue has to start after it.
+            if start < previous.end_ms:
+                start = previous.end_ms
+                if end <= start:
+                    end = start + MIN_CUE_MS
             stats.overlaps_fixed += 1
         fixed.append(Cue(len(fixed) + 1, start, end, lines))
 

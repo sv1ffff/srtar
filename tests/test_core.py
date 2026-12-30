@@ -199,3 +199,17 @@ def test_check_flags_html_entities_and_spacing():
     kinds = {issue.kind for issue in check_text(text)}
     assert "tag" in kinds
     assert "spacing" in kinds
+
+
+def test_fix_separates_cues_that_start_at_the_same_moment():
+    text = (
+        "1\n00:00:00,000 --> 00:00:02,000\nFirst\n\n"
+        "2\n00:00:00,000 --> 00:00:03,000\nSecond\n"
+    )
+    fixed, stats = fix_text(text)
+    cues, issues = parse_srt(fixed)
+    assert issues == []
+    assert stats.overlaps_fixed == 1
+    assert cues[0].end_ms == cues[1].start_ms
+    assert cues[1].end_ms > cues[1].start_ms
+    assert check_text(fixed) == []
