@@ -6,16 +6,16 @@ It fixes encodings, timestamps, line lengths and leftover markup in one pass, an
 ## Installation
 
 ```bash
-pip install git+https://github.com/sv1ffff/srtar
+pip install srtar
 ```
 
 Or keep it in its own environment:
 
 ```bash
-pipx install git+https://github.com/sv1ffff/srtar
+pipx install srtar
 ```
 
-From source:
+From source, or to work on it:
 
 ```bash
 git clone https://github.com/sv1ffff/srtar.git
