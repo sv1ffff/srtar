@@ -1,5 +1,7 @@
 # srtar
 
+[![PyPI](https://img.shields.io/pypi/v/srtar.svg)](https://pypi.org/project/srtar/)
+
 `srtar` cleans up SRT subtitle files and reports what is wrong with them.
 It fixes encodings, timestamps, line lengths and leftover markup in one pass, and it does not change the wording of the subtitles.
 
